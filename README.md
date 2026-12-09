@@ -8,7 +8,7 @@
 [![R](https://img.shields.io/badge/R-4.5.0%20tested-276DC3?logo=r&logoColor=white)](docs/ENVIRONMENT.md)
 [![Interface](https://img.shields.io/badge/interface-R%2FShiny-347AB7)](docs/INSTALL_UBUNTU.md)
 [![Scientific CI](https://github.com/camachomf/SeekNSee/actions/workflows/scientific-validation.yml/badge.svg?branch=chore%2Fpublication-prep)](https://github.com/camachomf/SeekNSee/actions/workflows/scientific-validation.yml)
-![License review](https://img.shields.io/badge/license-GNU%20GPLv3%20proposed%20%E2%80%93%20approval%20pending-808080)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 SeekNSee is a local **R/Shiny application** for *in silico* peptide candidate selection from protein sequences. It integrates enzyme-aware digestion, 12 configurable evaluation rules, reference-proteome specificity assessment, interpretable scoring, and a rule-by-rule audit trail. Results can be inspected in the browser and exported as a seven-sheet Excel workbook.
 
@@ -45,7 +45,7 @@ These categories describe the **operational responsibilities** of v0.2.5, not fo
 
 ## Quick start
 
-**Tested scientific-validation environment:** Ubuntu 24.04 LTS x86_64 and R 4.5.0. Repository access is currently restricted to authorized collaborators.
+**Tested scientific-validation environment:** Ubuntu 24.04 LTS x86_64 and R 4.5.0. For a private repository, clone access is limited to authorized collaborators until public release.
 
 ```bash
 git clone git@github.com:camachomf/SeekNSee.git
@@ -100,14 +100,25 @@ Rscript tests/scientific_regression/compare_full_outputs.R compare
 - Sequence matches against a reference proteome support specificity assessment but do not measure peptide detectability or experimental uniqueness.
 - Excel supports at most **1,048,576 rows per worksheet, including the header**. v0.2.5 does not yet implement an explicit row-limit preflight; very long reference-ID lists may be abbreviated in exported cells, with omission counts reported.
 - Evidence of full-proteome performance, platform-specific release bundles, and end-to-end manual GUI acceptance requires separate review. The research reference proteome is not bundled with this repository.
-- The source repository remains **private** while institutional governance and distribution requirements are finalized. Preparing or merging technical documentation does not authorize public access.
+- The public release must correspond to the reviewed, validated commit and approved distribution artifacts. The repository may remain private until the maintainer enables public access.
 
-## Authorship, license and distribution
+## Authorship, citation, license and distribution
 
-**Authorship and citation:** Individual software authors, contribution roles, copyright holders, maintainer responsibilities, and formal citation metadata are under review. The approved citation will be added as `CITATION.cff`.
+The corresponding author and software maintainer is **Mauricio Frota Camacho**
+([mauricio.camacho@lnbio.cnpem.br](mailto:mauricio.camacho@lnbio.cnpem.br)).
+The authorship and contributions stated in the submission-ready manuscript are
+recorded in [AUTHORS.md](AUTHORS.md).
 
-**License:** **GNU GPLv3 is the selected licensing direction, pending institutional authorization and confirmation of copyright ownership and third-party obligations.** The final choice between `GPL-3.0-only` and `GPL-3.0-or-later` will be recorded in the approved `LICENSE` file. **No public software license has been granted by this repository at present.**
+To cite SeekNSee v0.2.5, use the metadata in [CITATION.cff](CITATION.cff).
+The associated manuscript, *SeekNSee: A Rule-Based Framework for Prioritizing
+Proteotypic Peptides*, is prepared for journal submission; no publication DOI
+has yet been assigned.
 
-**Distribution:** Open distribution through **MASteam** and institutionally authorized channels is planned, but not yet enabled. The project will retain its current access restrictions until approval and release review are complete.
+**License:** SeekNSee is licensed under the **GNU General Public License,
+version 3 or later** (`GPL-3.0-or-later`). See the complete [LICENSE](LICENSE).
+Licenses and attribution notices of third-party software and reference data
+remain applicable.
 
-For questions and issues, use the repository's [Issues](https://github.com/camachomf/SeekNSee/issues) area if your account has access. Maintainer contact information will be published after approval.
+**Distribution:** The publication-ready source is maintained at
+[camachomf/SeekNSee](https://github.com/camachomf/SeekNSee).
+Repository visibility and final release artifacts are managed by the maintainer.
