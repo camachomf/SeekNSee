@@ -1,64 +1,113 @@
+<img src="app/www/logo.png" alt="SeekNSee logo" align="left" width="150" />
+
 # SeekNSee
 
-**Traceable, rule-driven selection and prioritization of peptide candidates derived from in silico enzymatic digestion.**
+**Transparent, traceable peptide candidate prioritization for targeted proteomics.**
 
-SeekNSee is an R/Shiny application for exploratory peptide selection from protein sequences. The software combines enzyme-aware in silico digestion with configurable rule evaluation, candidate scoring, traceable blocking decisions, reference-proteome specificity assessment, and structured Excel export.
+[![Version](https://img.shields.io/badge/version-0.2.5-235789)](CHANGELOG.md)
+[![R](https://img.shields.io/badge/R-4.5.0%20tested-276DC3?logo=r&logoColor=white)](docs/ENVIRONMENT.md)
+[![Interface](https://img.shields.io/badge/interface-R%2FShiny-347AB7)](docs/INSTALL_UBUNTU.md)
+[![Scientific CI](https://github.com/camachomf/SeekNSee/actions/workflows/scientific-validation.yml/badge.svg?branch=chore%2Fpublication-prep)](https://github.com/camachomf/SeekNSee/actions/workflows/scientific-validation.yml)
+![License review](https://img.shields.io/badge/license-GNU%20GPLv3%20proposed%20%E2%80%93%20approval%20pending-808080)
 
-## Current version
+SeekNSee is a local **R/Shiny application** for *in silico* peptide candidate selection from protein sequences. It integrates enzyme-aware digestion, 12 configurable evaluation rules, reference-proteome specificity assessment, interpretable scoring, and a rule-by-rule audit trail. Results can be inspected in the browser and exported as a seven-sheet Excel workbook.
 
-- SeekNSee: `0.2.5`
-- Algorithm: `2026-09-enzyme-aware-missed-cleavages-p1prime-1`
-- Repository status: active development and repository preparation
+<br clear="all" />
 
-## Scientific scope
+> **Scientific scope:** SeekNSee applies transparent, sequence-based prioritization rules. Candidate scores do **not** demonstrate experimental peptide detectability, identification, or quantifiability.
 
-SeekNSee supports enzyme-aware digestion, up to two missed cleavages, candidate filtering, rule-level traceability, peptide ranking, and export of run metadata and evaluation results.
+## At a glance
 
-The current scientific core contains twelve configurable rules:
+| Capability | SeekNSee v0.2.5 |
+| :--- | :--- |
+| Inputs | Protein FASTA/FAA; reference proteome and selected target proteins |
+| Digestion | Nine enzymes; up to two missed cleavages |
+| Prioritization | Twelve configurable rules (`ignore`, `apply`, `block`) |
+| Traceability | Candidate scores, blocking decisions, per-rule evaluations |
+| Interface | Local interactive Shiny application |
+| Outputs | Excel workbook with seven sheets, including ranked and blocked peptides |
 
-- Specific against reference proteome
-- Unique accession group
-- Length
-- Dibasic motif
-- Glycosylation motif
-- Chemical risk
-- D/E near tryptic cleavage
-- Terminal fragment
-- Missed cleavages
-- Proline at P1-prime
-- Isobaric I/L
-- Heuristic charge
+## Four operational categories
 
-## Platform status
+```mermaid
+flowchart LR
+    D["1 · Data<br/>FASTA and sequence normalization<br/>Protein identifiers and references"]
+    S["2 · Scientific core<br/>Enzymatic digestion<br/>Specificity, 12 rules and scoring"]
+    P["3 · Presentation<br/>Shiny controls and inspection<br/>Ranked and blocked candidates"]
+    V["4 · Distribution & verification<br/>XLSX reporting<br/>Tests, CI and reproducibility"]
 
-- Windows 10/11 x64: built, scientifically validated, manually accepted, and frozen
-- Ubuntu 24.04 LTS x86_64: built, scientifically validated, manually accepted, and frozen
-- macOS Apple Silicon: planned experimental build; native automated and manual validation not yet completed
+    D --> S --> P
+    S --> V
+    P -.-> V
+```
 
-Validated release archives will be attached to the GitHub release rather than committed to the source history.
+These categories describe the **operational responsibilities** of v0.2.5, not four separately implemented software layers. Modularization into a four-layer code architecture is planned for the future beta series; it is **not part of the v0.2.5 publication baseline**.
 
-## Development and authorship status
+## Quick start
 
-SeekNSee is being developed through a collaborative scientific and software-development effort.
+**Tested scientific-validation environment:** Ubuntu 24.04 LTS x86_64 and R 4.5.0. Repository access is currently restricted to authorized collaborators.
 
-Contributor identification, software authorship, author order, contribution roles, affiliations, and citation metadata are currently under review. A `CITATION.cff` file will be added after this information has been reviewed and approved by the project contributors.
+```bash
+git clone git@github.com:camachomf/SeekNSee.git
+cd SeekNSee
+Rscript -e 'install.packages(c("shiny", "dplyr", "stringr", "writexl"), repos = "https://cloud.r-project.org")'
+Rscript -e 'shiny::runApp("app", launch.browser = TRUE)'
+```
 
-## Repository status and collaboration
+This quick installation uses available CRAN packages and is **not version-locked**. For restoration of the validated dependency versions from [`renv.lock`](renv.lock), follow [Environment and reproducibility](docs/ENVIRONMENT.md). See also [Ubuntu setup](docs/INSTALL_UBUNTU.md), [Windows setup](docs/INSTALL_WINDOWS.md), and [Troubleshooting](docs/TROUBLESHOOTING.md).
 
-This repository is currently private while the source tree, documentation, licensing, third-party notices, and release materials are reviewed. Contributions should be proposed through focused branches and pull requests after the initial repository audit is completed.
+## Run the reviewer example
 
-## License
+The [`example-data/`](example-data/README.md) directory provides synthetic FASTA files, a step-by-step Shiny walkthrough, documented parameters, and expected candidate counts matching the frozen regression scenarios. No patient data or experimental spectra are included.
 
-A public software license has not yet been finalized. Until a license is added, the source code remains subject to the default protections of copyright law. Do not redistribute or reuse the source outside the authorized collaboration without permission.
+```bash
+# Confirm that the example FASTA files match the frozen scientific fixtures
+Rscript example-data/verify_fixtures.R
+
+# Launch the graphical application
+Rscript -e 'shiny::runApp("app", launch.browser = TRUE)'
+```
+
+Two walkthroughs are documented: a **reference-proteome target** (Trypsin, one missed cleavage; five candidate instances) and **external targets** (Trypsin/P, two missed cleavages; 19 candidate instances). Counts include both ranked and blocked candidates. See [Run the reviewer example](example-data/README.md) for the exact interface settings.
+
+## Export and scientific verification
+
+The Excel report contains `Run_summary`, `Rule_configuration`, `Target_proteins`, `Ranked_peptides`, `Rule_trace`, `Blocked_peptides`, and `Rule_definitions`.
+
+The frozen v0.2.5 baseline has **23 functional assertions, 49 edge-case checks, and four full-output regression scenarios**. Tests passed locally, including with dependencies restored into an isolated R library, and through the GitHub Actions scientific-validation workflow.
+
+```bash
+Rscript tests/scientific_regression/test_baseline.R
+Rscript tests/scientific_regression/test_edge_cases.R
+Rscript tests/scientific_regression/compare_full_outputs.R compare
+```
+
+**Never run `compare_full_outputs.R capture` during independent verification**: that mode regenerates the scientific snapshot. See [Validation](docs/VALIDATION.md) and [Reproducibility](docs/REPRODUCIBILITY.md) for scope and provenance.
 
 ## Documentation
 
-Documentation is being prepared in the `docs/` directory. Installation instructions, rule definitions, algorithm documentation, validation evidence, packaging procedures, and troubleshooting guidance will be added before the public release.
+| Guide | Contents |
+| :--- | :--- |
+| [Algorithm](docs/ALGORITHM.md) and [Rules](docs/RULES.md) | Digestion, specificity, scoring and rule applicability |
+| [Architecture](docs/ARCHITECTURE.md) and [Function contracts](docs/FUNCTION_CONTRACTS.md) | Current implementation and function-level behavior |
+| [Ubuntu](docs/INSTALL_UBUNTU.md), [Windows](docs/INSTALL_WINDOWS.md), [Environment](docs/ENVIRONMENT.md) | Installation and dependency management |
+| [Validation](docs/VALIDATION.md) and [Reproducibility](docs/REPRODUCIBILITY.md) | Scientific tests, frozen outputs and limitations |
+| [Packaging](docs/PACKAGING.md) and [Troubleshooting](docs/TROUBLESHOOTING.md) | Distribution status and common issues |
+| [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md) | Project maintenance and contribution guidance |
 
-## Reference proteome
+## Current limitations and release status
 
-The reviewed human reference proteome used for validation is not committed to this source repository. Distribution, provenance, versioning, and licensing information will be documented separately before public release.
+- Sequence matches against a reference proteome support specificity assessment but do not measure peptide detectability or experimental uniqueness.
+- Excel supports at most **1,048,576 rows per worksheet, including the header**. v0.2.5 does not yet implement an explicit row-limit preflight; very long reference-ID lists may be abbreviated in exported cells, with omission counts reported.
+- Evidence of full-proteome performance, platform-specific release bundles, and end-to-end manual GUI acceptance requires separate review. The research reference proteome is not bundled with this repository.
+- The source repository remains **private** while institutional governance and distribution requirements are finalized. Preparing or merging technical documentation does not authorize public access.
 
-## Contact
+## Authorship, license and distribution
 
-Project-maintainer and institutional contact information are under review and will be added before the repository is made public.
+**Authorship and citation:** Individual software authors, contribution roles, copyright holders, maintainer responsibilities, and formal citation metadata are under review. The approved citation will be added as `CITATION.cff`.
+
+**License:** **GNU GPLv3 is the selected licensing direction, pending institutional authorization and confirmation of copyright ownership and third-party obligations.** The final choice between `GPL-3.0-only` and `GPL-3.0-or-later` will be recorded in the approved `LICENSE` file. **No public software license has been granted by this repository at present.**
+
+**Distribution:** Open distribution through **MASteam** and institutionally authorized channels is planned, but not yet enabled. The project will retain its current access restrictions until approval and release review are complete.
+
+For questions and issues, use the repository's [Issues](https://github.com/camachomf/SeekNSee/issues) area if your account has access. Maintainer contact information will be published after approval.
