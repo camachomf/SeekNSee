@@ -1,6 +1,6 @@
 # SeekNSee scientific algorithm (v0.2.5)
 
-> **Documentation draft — requires maintainer review and execution-based verification.**
+> **Documentation scope:** Scientific algorithm specification for SeekNSee v0.2.5. Verification evidence is documented separately in VALIDATION.md and REPRODUCIBILITY.md.
 > This description is derived from the previously provided SeekNSee `app.R` v0.2.5 (algorithm identifier `2026-09-enzyme-aware-missed-cleavages-p1prime-1`). Confirm that the repository copy matches this source before replacing the placeholder. This document describes implemented behavior, not experimentally established peptide detectability.
 
 ## Purpose and scope

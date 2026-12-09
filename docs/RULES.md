@@ -1,6 +1,6 @@
 # SeekNSee rules (v0.2.5)
 
-> **Documentation draft — derived from the previously shared `app.R` v0.2.5.** Confirm against the Git checkout and obtain maintainer review before publication. Rules are deterministic selection heuristics, not quantitative MS detectability predictors.
+> **Scientific scope:** The twelve configurable rules represent deterministic sequence- and context-based peptide-selection heuristics. Their scores are not calibrated predictions of mass-spectrometric detectability.
 
 ## Rule-state semantics
 

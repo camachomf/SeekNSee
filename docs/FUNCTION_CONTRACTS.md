@@ -1,6 +1,6 @@
 # SeekNSee — Scientific function contracts (v0.2.5)
 
-**Status:** Documentation draft, for review before adding inline comments. **Source:** The unchanged `app/app.R` v0.2.5 function definitions inspected in the collaboration. This file does not modify the application or validate its empirical predictive performance.
+**Scope:** Function contracts of the SeekNSee v0.2.5 implementation in `app/app.R`. This documentation characterizes software behavior and does not establish empirical peptide detectability.
 
 ## Data ingestion — `read_fasta(path, progress_callback = NULL)`
 
