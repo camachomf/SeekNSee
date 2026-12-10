@@ -76,7 +76,7 @@ Do **not** run `compare_full_outputs.R capture` as a routine validation action. 
 | Excel large-workbook behavior | **Known documented limitation; remediation deferred.** The current code checks cell-character limits but does not explicitly preflight the 1,048,576-row worksheet limit. Do not claim lossless unlimited-scale XLSX export. |
 | Platform distributions | **Evidence pending in repository.** Preserve build logs, clean-machine acceptance results, checksums, and distributable archives for platforms claimed to be supported. |
 | Final CI and release | **Pending for final commit.** Confirm a successful workflow on the exact release candidate/merged branch; record its URL and Git SHA. |
-| Ownership, GNU GPL, citation | **Pending approval.** Confirm authorized copyright holders, the adopted GPL variant, contributor metadata, and `CITATION.cff` before public licensing. |
+| Licensing, authorship and citation | **Recorded for the v0.2.5 release.** The institutional decision to use `GPL-3.0-or-later` is reflected in `LICENSE`. Software authorship and citation metadata are documented in `AUTHORS.md` and `CITATION.cff`. Copyright attribution and third-party licensing remain subject to final distribution-artifact review. |
 
 The Excel improvement is intentionally deferred from the current documentation-only work; its limitation must remain visible in the manuscript and the software documentation.
 
