@@ -59,3 +59,5 @@ id_ed25519*
 10_governance_private/
 evidence/
 validation_private/
+
+/dist/

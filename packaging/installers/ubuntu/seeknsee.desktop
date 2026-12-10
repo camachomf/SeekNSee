@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SeekNSee
+Comment=Traceable peptide prioritization for targeted proteomics
+Exec=/usr/bin/seeknsee
+Icon=seeknsee
+Terminal=true
+Categories=Science;Education;
+StartupNotify=false
