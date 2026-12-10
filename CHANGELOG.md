@@ -1,29 +1,37 @@
 # Changelog
 
-All notable changes to SeekNSee will be documented in this file.
+All notable changes to SeekNSee are documented here.
 
 ## [Unreleased]
 
-### Repository preparation
+### Repository and scientific reproducibility
 
-- Created the initial clean source-repository structure.
-- Added the validated SeekNSee 0.2.5 scientific core.
-- Added approved application visual assets.
-- Added provisional collaboration, contribution, and security documentation.
-- Marked authorship, citation metadata, license, and institutional statements as under review.
+- Added automated scientific regression tests and frozen reference outputs.
+- Added reproducibility documentation and dependency lockfile.
+- Added synthetic FASTA examples for independent verification.
+- Published software authorship and citation metadata.
+- Adopted GNU GPL-3.0-or-later licensing.
+- Prepared experimental Windows and Ubuntu installer builders.
+
+### Distribution status
+
+- Source code is publicly available.
+- Windows and Ubuntu installer candidates require additional build validation and clean-machine acceptance.
+- No validated binary release has been published.
 
 ## [0.2.5] - 2026-09-24
 
-### Scientific core
+### Scientific implementation
 
-- Versioned enzyme-aware digestion and candidate generation.
-- Added support for up to two missed cleavages.
-- Added traceable P1-prime evaluation for Trypsin/P.
-- Preserved configurable rule states: ignore, apply, and block.
-- Added structured Excel output with seven worksheets.
+- Enzyme-aware protein digestion.
+- Support for up to two missed cleavages.
+- Trypsin/P P1-prime evaluation.
+- Twelve configurable peptide prioritization rules.
+- Rule-level traceability and candidate scoring.
+- Seven-sheet Excel reporting.
 
-### Packaging
+### Packaging history
 
-- Validated and frozen portable Windows x64 distribution.
-- Validated and frozen Ubuntu 24.04 LTS x86_64 distribution.
-- macOS Apple Silicon packaging remains planned and experimental.
+- Previous project documentation reported Windows x64 and Ubuntu 24.04 distributions.
+- Corresponding binary artifacts and acceptance evidence require verification before public release.
+- macOS Apple Silicon packaging remains experimental.
