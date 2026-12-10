@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: >-
+  If you use SeekNSee in your research, please cite this software release.
+type: software
+title: 'SeekNSee: A Rule-Based Framework for Prioritizing Proteotypic Peptides'
+version: 0.2.5
+license: GPL-3.0-or-later
+repository-code: https://github.com/camachomf/SeekNSee
+url: https://github.com/camachomf/SeekNSee
+abstract: >-
+  SeekNSee is a locally executed R/Shiny application for traceable,
+  rule-based prioritization of peptide candidates from protein sequences.
+  It combines enzyme-aware in silico digestion, configurable rule evaluation,
+  reference-proteome specificity assessment, and auditable candidate-level
+  scoring and decisions.
+keywords:
+  - targeted proteomics
+  - peptide prioritization
+  - proteotypic peptides
+  - mass spectrometry
+  - R Shiny
+  - bioinformatics
+  - scientific software
+authors:
+  - family-names: Camacho
+    given-names: Mauricio Frota
+    email: mauricio.camacho@lnbio.cnpem.br
+  - family-names: Lanfredi
+    given-names: Guilherme Pauperio
+  - family-names: Paes Leme
+    given-names: Adriana Franco
+  - family-names: Coimbra
+    given-names: Nilson Antônio da Rocha
+  - family-names: Miyamoto
+    given-names: Jackson Gabriel
