@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Manually triggered experimental installer builds. Never publishes a GitHub Release.
+name: Build SeekNSee installer candidates
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/build-installers.yml"
+      - "packaging/installers/**"
+      - "launchers/start_seeknsee.R"
+      - "tests/installers/**"
+      - "docs/INSTALLERS.md"
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.0'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-renv@v2
+      - name: Build .deb with a private R runtime
+        shell: bash
+        env:
+          ALLOW_DIRTY: '1'
+        run: |
+          bash -n packaging/installers/ubuntu/build_deb.sh
+          python3 -m unittest discover -s tests/installers -v
+          bash packaging/installers/ubuntu/build_deb.sh
+      - name: Save Ubuntu installer (candidate only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: seeknsee-ubuntu-24.04-installer-candidate
+          path: |
+            dist/ubuntu/*.deb
+            dist/ubuntu/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-package:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.0'
+      - uses: r-lib/actions/setup-renv@v2
+      - name: Build Windows installer using Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Inno Setup *" -Filter 'ISCC.exe' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $iscc) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+            $iscc = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Inno Setup *" -Filter 'ISCC.exe' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $iscc) { throw 'ISCC.exe unavailable' }
+          $rhome = (& Rscript.exe -e 'cat(R.home())') -join ''
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to determine R_HOME' }
+          & packaging/installers/windows/build_installer.ps1 -SourceRoot . -RHome $rhome -ISCC $iscc -AllowDirty
+      - name: Save Windows installer (candidate only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: seeknsee-windows-x64-installer-candidate
+          path: |
+            dist/windows/release/*.exe
+            dist/windows/release/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
